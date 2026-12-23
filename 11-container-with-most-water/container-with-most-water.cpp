@@ -1,22 +1,25 @@
 class Solution {
 public:
     int maxArea(vector<int>& height) {
-        int i=0;
-        int j=height.size()-1;
-        int ans=0;
-        while(i<j){
-            int area=(j-i)*min(height[i],height[j]);
-            ans=max(ans,area);
-            if(height[i]<height[j]){
-                i++;
+        int lp=0,rp=height.size()-1;
+        int maxwater=0;
+        while(lp<rp){
+            int width=rp-lp;
+            int ht=min(height[lp],height[rp]);
+            int currwater = width * ht;
+            maxwater = max(maxwater, currwater);
 
+            if(height[lp]>height[rp]){
+                rp--;
             }
-            else{
-                j--;
-            }
+            else lp++;
+          
+
         }
-        return ans;
+          return maxwater;
 
-        
+
+
+
     }
 };
